@@ -1,29 +1,30 @@
 # Validasi Label Dataset
 
-**Dataset:** data/traffic_dataset.csv
+**Dataset:** data/traffic_dataset.csv (6462 baris)
 **Pemilik:** Bayu Andika Wibisono
-**Pemeriksa kedua:** ____ (nama anggota yang memeriksa sampel)
+**Pemeriksa kedua:** ____ (belum ada. Isi dengan nama anggota yang benar-benar memeriksa)
 
 ## 1. Pemeriksaan otomatis
 
-- Perintah: python3 scripts/validate_dataset.py data/traffic_dataset.csv
+- Perintah: `python3 scripts/validate_dataset.py data/traffic_dataset.csv`
 - Hasil: LULUS
-- Tanggal: ____
+- Tanggal: 06 November 2026
 
 ## 2. Distribusi label
 
 | Skenario | Normal | Anomali | Keterangan |
 |---|---|---|---|
 | S1_normal | 1079 | 0 | Semua normal (sesuai rancangan) |
-| S2_connburst | 971 | 108 | 60 detik burst × 3 protokol × 3 run |
+| S2_connburst | 971 | 108 | 12 jendela burst × 3 protokol × 3 run |
 | S3_pubreq | 971 | 108 | Sama seperti S2 |
-| S4_subpoll | 1000 | 72 | MQTT dan CoAP saja (HTTP tidak dipakai) |
+| S4_subpoll | 1000 | 72 | 12 jendela × 2 protokol (MQTT, CoAP) × 3 run. HTTP tidak dijalankan sebagai S4 |
 | S5_topic | 969 | 108 | Sama seperti S2 |
-| S6_campuran | 642 | 434 | Dua bagian 120 detik per run |
+| S6_campuran | 642 | 434 | Dua fase 120 detik per protokol per run. Jumlah 434 (bukan 432) karena pembulatan batas jendela 5 detik |
+| **Total** | **5632** | **830** | **6462** |
 
-## 3. Pemeriksaan burst terlihat (MQTT, rata-rata per label)
+Jumlah dihitung ulang: normal 5632 dan anomali 830, total 6462.
 
-### Parameter utama per skenario (MQTT, rata-rata per label)
+## 3. Parameter utama per skenario (MQTT, rata-rata per label)
 
 | Skenario | Parameter utama | Normal | Anomali | Keterangan |
 |---|---|---|---|---|
@@ -33,9 +34,9 @@
 | S5_topic | topic_resource_unik | 1,096 | 10,139 | Terlihat |
 | S6_campuran | connection_rate dan frekuensi_request | 0,473 dan 0,229 | 9,172 dan 1,152 | Terlihat |
 
-Catatan: S3 `topic_resource_unik` naik kecil (1,01 ke 1,94), karena topik `sensor/anomali/suhu` ditambahkan. Normal S4 sedikit di atas nol karena SUBSCRIBE awal dari ESP#1.
-
-Isi dari perintah pengecekan burst. Nilai anomali harus lebih tinggi dari normal.
+Catatan:
+- S3 `topic_resource_unik` naik kecil (1,01 ke 1,94) karena topik `sensor/anomali/suhu` ikut dipublish.
+- Normal S4 sedikit di atas nol karena SUBSCRIBE awal dari ESP#1 saat reconnect.
 
 ## 4. Pemeriksaan label terhadap jadwal
 
@@ -43,26 +44,28 @@ Isi dari perintah pengecekan burst. Nilai anomali harus lebih tinggi dari normal
 - Total diperiksa: 6462
 - Cocok: 6462
 - Tidak cocok: 0
-- Tanggal pemeriksaan: 06 November 3036
+- Tanggal pemeriksaan: 06 November 2026
 
-Setiap baris dibandingkan dengan jadwal di metadata/anomali_interval.csv, dengan aturan: jendela dianggap anomali jika awal jendela berada di dalam [mulai, selesai) untuk run dan protokol yang sama.
+Aturan: jendela dianggap anomali jika awal jendela berada di dalam [mulai, selesai) untuk run dan protokol yang sama, dari `metadata/anomali_interval.csv`.
 
-Catatan: pemeriksaan awal dengan sampel acak 20 baris hanya menemukan dua baris anomali. Pemeriksaan seluruh baris dilakukan agar tidak bergantung pada sampel dan pembulatan tampilan.
-- Pemeriksaan tambahan, sampel acak: 50 baris (seed 7), cocok 50, tidak cocok 0.
-- Pemeriksaan tambahan, sampel anomali: 20 baris (seed 9), cocok 20, tidak cocok 0.
+Pemeriksaan tambahan:
+- Sampel acak 50 baris (seed 7): 50 cocok, 0 tidak cocok.
+- Sampel anomali 20 baris (seed 9): 20 cocok, 0 tidak cocok.
+
+Catatan: pemeriksaan awal dengan 20 sampel acak hanya memuat dua baris anomali. Karena itu pemeriksaan dilakukan pada seluruh baris, tidak hanya sampel.
 
 ## 5. Kesimpulan
 
-- Status: lulus
-- Catatan keterbatasan:
-  - CoAP tidak memiliki durasi sesi (UDP), sehingga kolom durasi_sesi_rata kosong untuk CoAP.
-  - Dataset sintetis dari generator di jaringan uji. Bukan data serangan nyata.
+- Status: lulus (pemeriksaan otomatis dan pemeriksaan jadwal).
+- Keterbatasan:
+  - CoAP tidak memiliki durasi sesi (UDP), sehingga `durasi_sesi_rata` kosong untuk CoAP.
+  - Dataset sintetis dari generator di jaringan uji, bukan data serangan nyata.
   - Normal S4 sedikit di atas nol karena SUBSCRIBE awal dari ESP#1.
   - Baris HTTP S4 berlabel normal berasal dari traffic normal ESP#3, bukan burst.
-  - Label mengikuti jadwal dari log generator (anomali_log.csv). Jadwal tersebut dianggap benar, dan keakuratannya bergantung pada waktu yang dicatat generator.
-  - Ambang "terlihat" menggunakan rasio 2 kali baseline sesuai keputusan tim.
+  - Label mengikuti jadwal dari log generator. Keakuratan label bergantung pada waktu yang dicatat generator. Selisih jam dapat menggeser label sekitar satu jendela di tepi burst.
+  - Ambang "terlihat" menggunakan rasio 2 kali baseline, sesuai keputusan tim.
 
 ## 6. Tanda tangan
 
-- Pemeriksa 1 : Bayu tanggal 06 November 2026
-- Pemeriksa 2 (anggota lain): ____ tanggal ____
+- Pemeriksa 1 (Bayu): 06 November 2026
+- Pemeriksa 2 (anggota lain): ____ (belum). Tanggal: ____
