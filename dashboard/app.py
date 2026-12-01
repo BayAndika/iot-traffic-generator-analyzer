@@ -25,10 +25,17 @@ PARAM_PERF = {
     "jitter_s": "Jitter (simpangan baku interval publish, detik)",
     "interval_rata_s": "Interval rata-rata (detik)",
     "jumlah_request": "Jumlah request per run",
-    "latency_rata_s": "Latency (belum dihitung)",
-    "retransmisi_tcp": "Retransmisi TCP (belum dihitung)",
+    "persen_mqtt": "Retransmisi TCP MQTT (%, termasuk handshake dan penutupan)",
+    "persen_http": "Retransmisi TCP HTTP (%, termasuk handshake dan penutupan)",
+    "lat_http_median_s": "Latency HTTP median (detik, sisi server)",
+    "lat_http_p95_s": "Latency HTTP p95 (detik, sisi server)",
+    "lat_coap_median_s": "Latency CoAP median (detik, sisi server)",
+    "lat_coap_p95_s": "Latency CoAP p95 (detik, sisi server)",
+    "lat_mqtt": "Latency MQTT (tidak dihitung, QoS 0)",
 }
-BELUM = {"latency_rata_s", "retransmisi_tcp"}
+SKENARIO_URUT = ["S1_normal", "S2_connburst", "S3_pubreq", "S4_subpoll", "S5_topic",
+                 "S6_campuran", "uji_S2_rate3", "uji_S2_rate5", "uji_S2_rate10"]
+BELUM = {"lat_mqtt"}
 
 
 def proto_std(x):
@@ -46,14 +53,19 @@ def muat():
     rs["skenario"] = rs["run_id"].str.rsplit("_run", n=1).str[0]
     d["waktu"] = (pd.to_datetime(d["jendela"], unit="s", utc=True)
                   .dt.tz_convert("Asia/Jakarta").dt.strftime("%H:%M:%S"))
-    return d, rs
+
+    # performa per run: retransmisi TCP dan latency HTTP/CoAP (sisi server)
+    perf = pd.read_csv(DATA / "performa" / "performa_per_run.csv")
+    perf = perf.rename(columns={"run": "run_id"})
+    perf["skenario"] = perf["run_id"].str.rsplit("_run", n=1).str[0]
+    return d, rs, perf
 
 
 if not (DATA / "traffic_dataset.csv").exists():
     st.error("data/traffic_dataset.csv tidak ditemukan. Jalankan dari folder proyek.")
     st.stop()
 
-d, rs = muat()
+d, rs, perf = muat()
 
 # ---------- Sidebar ----------
 st.sidebar.header("Filter")
@@ -142,14 +154,27 @@ with tab4:
     metrik4 = st.selectbox("Parameter performa", list(PARAM_PERF), format_func=PARAM_PERF.get,
                            key="pf_metrik")
     if metrik4 in BELUM:
-        st.info(f"{PARAM_PERF[metrik4]}: belum dihitung di skrip ekstraksi. Kolom kosong, "
-                "sehingga tidak ditampilkan sebagai grafik.")
+        st.info(f"{PARAM_PERF[metrik4]}: tidak dihitung karena MQTT memakai QoS 0 "
+                "(tidak ada PUBACK untuk dipasangkan).")
+    elif metrik4 in perf.columns:
+        # parameter dari performa_per_run.csv (retransmisi dan latency)
+        agg = perf.groupby("skenario")[metrik4].agg(["mean", "std", "count"]).reset_index()
+        st.altair_chart(
+            alt.Chart(agg).mark_bar().encode(
+                x=alt.X("skenario:N", title="Skenario", sort=SKENARIO_URUT),
+                y=alt.Y("mean:Q", title=PARAM_PERF[metrik4]),
+                tooltip=["skenario", alt.Tooltip("mean:Q", format=".4f"),
+                         alt.Tooltip("std:Q", format=".4f"), "count"],
+            ), use_container_width=True)
+        st.caption("Latency dan retransmisi dihitung dari PCAP di sisi server (Pi). "
+                   "Latency adalah waktu pemrosesan server, bukan round trip penuh dari ESP.")
     else:
+        # parameter dari run_summary.csv (throughput, jitter, interval, jumlah request)
         rs_f = rs[rs["protokol"].isin(protokol)]
         agg = rs_f.groupby(["skenario", "protokol"])[metrik4].agg(["mean", "std", "count"]).reset_index()
         st.altair_chart(
             alt.Chart(agg).mark_bar().encode(
-                x=alt.X("skenario:N", title="Skenario"),
+                x=alt.X("skenario:N", title="Skenario", sort=SKENARIO_URUT),
                 y=alt.Y("mean:Q", title=PARAM_PERF[metrik4]),
                 color=alt.Color("protokol:N", sort=PROTO_URUT),
                 xOffset=alt.XOffset("protokol:N", sort=PROTO_URUT),
@@ -167,7 +192,7 @@ with tab5:
         "- Dashboard bersifat offline dan tidak real-time.\n"
         "- Burst dan publish dijalankan dari laptop. ESP tetap mengirim traffic normal.\n"
         "- S4 tidak menjalankan HTTP polling (lihat catatan di setup log).\n"
-        "- Latency dan retransmisi TCP belum dihitung.\n"
+        "- Latency MQTT tidak dihitung (QoS 0). Latency HTTP dan CoAP serta retransmisi TCP dihitung dari PCAP di sisi server (Pi).\n"
         "- `jitter_s` adalah simpangan baku interval publish, bukan jitter RFC 3393.\n"
         "- `byte_total` dihitung dari panjang frame, bukan payload.")
     p = DATA.parent / "docs" / "PARAMETER_FITUR.md"
