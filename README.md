@@ -1,6 +1,6 @@
 # IoT-Traffic-Anomaly-
 Nama	: Ari Saputra
-          - Aslan hakeem
+          - Aslan Hakeem
           - Bayu Andika Wibisono
           - Farel Tre Juandi
         
