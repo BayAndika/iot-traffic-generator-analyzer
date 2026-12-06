@@ -342,25 +342,23 @@ Belum selesai:
 | S1_normal_run2 | S1_normal | 2 | GAGAL | 1951 | 1953 | 0 | 404 / 0 / 1547 | ESP#2 tidak mengirim. Tidak dipakai |
 | S1_normal_run2b | S1_normal | 2 | Valid | 2189 | 2192 | 0 | 409 / 240 / 1540 | 615 detik nyata. Hash `46f2098d...` |
 | S1_normal_run3 | S1_normal | 3 | Valid | 2171 | 2171 | 0 | 400 / 240 / 1531 | 625 detik nyata. Hash `4e55b1df...` |
-| S2_connburst_run1 | S2_connburst | 1 | Valid | 28421 | tidak_tercatat | tidak_tercatat | 12315 / - / 13478 | Burst 20 aksi per detik |
-| S2_connburst_run2 | S2_connburst | 2 | Valid | 28396 | tidak_tercatat | tidak_tercatat | 12316 / - / 13456 | Sama seperti run 1 |
-| S2_connburst_run3 | S2_connburst | 3 | Valid | 28414 | tidak_tercatat | tidak_tercatat | 12316 / - / 13472 | Sama seperti run 1 |
-| S3_pubreq_run1 | S3_pubreq | 1 | Valid | 4103 | tidak_tercatat | tidak_tercatat | 669 / - / 2956 | Publish 2 aksi per detik |
-| S3_pubreq_run2 | S3_pubreq | 2 | Valid | 4123 | tidak_tercatat | tidak_tercatat | 665 / - / 2978 | Sama seperti run 1 |
-| S3_pubreq_run3 | S3_pubreq | 3 | Valid | 4122 | tidak_tercatat | tidak_tercatat | 668 / - / 2974 | Sama seperti run 1 |
-| S4_subpoll_run1 | S4_subpoll | 1 | Valid | 2769 | tidak_tercatat | tidak_tercatat | 782 / - / 1509 | Subscribe 2 aksi per detik. HTTP tidak dijalankan |
-| S4_subpoll_run2 | S4_subpoll | 2 | Valid | 2794 | tidak_tercatat | tidak_tercatat | 782 / - / 1546 | Sama seperti run 1 |
-| S4_subpoll_run3 | S4_subpoll | 3 | Valid | 2802 | tidak_tercatat | tidak_tercatat | 786 / - / 1536 | Sama seperti run 1 |
-| S5_topic_run1 | S5_topic | 1 | Valid | 3853 | tidak_tercatat | tidak_tercatat | 663 / - / 2712 | Topic 2 aksi per detik |
-| S5_topic_run2 | S5_topic | 2 | Valid | 3868 | tidak_tercatat | tidak_tercatat | 665 / - / 2723 | Sama seperti run 1 |
-| S5_topic_run3 | S5_topic | 3 | Valid | 3902 | tidak_tercatat | tidak_tercatat | 663 / - / 2759 | Sama seperti run 1 |
-| S6_campuran_run1 | S6_campuran | 1 | Valid | 58546 | tidak_tercatat | tidak_tercatat | 24781 / - / 28273 | Burst lalu publish per protokol |
-| S6_campuran_run2 | S6_campuran | 2 | Valid | 58496 | tidak_tercatat | tidak_tercatat | 24785 / - / 28223 | Sama seperti run 1 |
-| S6_campuran_run3 | S6_campuran | 3 | Valid | 58510 | tidak_tercatat | tidak_tercatat | 24755 / - / 28263 | Sama seperti run 1 |
+| S2_connburst_run1 | S2_connburst | 1 | Valid | 28421 | 28421 | 0 | 12315 / 2628 / 13478 | Burst 20 aksi per detik |
+| S2_connburst_run2 | S2_connburst | 2 | Valid | 28396 | 28398 | 0 | 12316 / 2624 / 13456 | Sama seperti run 1 |
+| S2_connburst_run3 | S2_connburst | 3 | Valid | 28414 | 28414 | 0 | 12316 / 2626 / 13472 | Blok 28414 paket dipakai. Blok 4116 paket tidak dipakai |
+| S3_pubreq_run1 | S3_pubreq | 1 | Valid | 4103 | 4103 | 0 | 669 / 478 / 2956 | Publish 2 aksi per detik |
+| S3_pubreq_run2 | S3_pubreq | 2 | Valid | 4123 | 4123 | 0 | 665 / 480 / 2978 | Sama seperti run 1 |
+| S3_pubreq_run3 | S3_pubreq | 3 | Valid | 4122 | 4122 | 0 | 668 / 480 / 2974 | Sama seperti run 1 |
+| S4_subpoll_run1 | S4_subpoll | 1 | Valid | 2769 | 2771 | 0 | 782 / 478 / 1509 | Subscribe 2 aksi per detik. HTTP tidak dijalankan |
+| S4_subpoll_run2 | S4_subpoll | 2 | Valid | 2794 | 2794 | 0 | 782 / 466 / 1546 | Sama seperti run 1 |
+| S4_subpoll_run3 | S4_subpoll | 3 | Valid | 2802 | 2804 | 0 | 786 / 480 / 1536 | Sama seperti run 1 |
+| S5_topic_run1 | S5_topic | 1 | Valid | 3853 | 3857 | 0 | 663 / 478 / 2712 | Topic 2 aksi per detik |
+| S5_topic_run2 | S5_topic | 2 | Valid | 3868 | 3881 | 0 | 665 / 480 / 2723 | Sama seperti run 1 |
+| S5_topic_run3 | S5_topic | 3 | Valid | 3902 | 3904 | 0 | 663 / 480 / 2759 | Sama seperti run 1 |
+| S6_campuran_run1 | S6_campuran | 1 | Valid | 58546 | 58546 | 0 | 24781 / 5492 / 28273 | Burst lalu publish per protokol |
+| S6_campuran_run2 | S6_campuran | 2 | Valid | 58496 | 58498 | 0 | 24785 / 5488 / 28223 | Sama seperti run 1 |
+| S6_campuran_run3 | S6_campuran | 3 | Valid | 58510 | 58510 | 0 | 24755 / 5492 / 28263 | Sama seperti run 1 |
 
-Angka paket per protokol sudah dijumlahkan dan cocok dengan total captured untuk semua run di tabel ini.
-
-Kolom dropped untuk S2 sampai S6 tercatat `tidak_tercatat` di `runs.csv`. `[PERLU KONFIRMASI: angka dropped dari layar Pi saat run, dan dicatat di mana]`
+Setiap baris sudah dicek: jumlah MQTT, CoAP, dan HTTP sama dengan captured.
 
 ## 12. Uji batas pembacaan (pengujian tambahan)
 
@@ -373,6 +371,22 @@ Burst bertahap, MQTT:
 | A | 3 | uji_S2_rate3_run1b, run2, run3 | 180, 180, 180 | 180, 180, 180 | `run1` dibatalkan, jam Pi belum sinkron. Dipindah ke `pcap/batal/` |
 | B | 5 | uji_S2_rate5_run1, run2, run3 | 298, 299, 298 | 298, 299, 298 | Waktu mulai dan selesai di layar Pi pada run2 terbawa dari run1. Waktu dari PCAP |
 | C | 10 | uji_S2_rate10_run1, run2, run3 | 593, 594, 592 | 593, 594, 592 | - |
+
+Tabel run uji:
+
+| Run | Captured | Received by filter | Dropped | Status |
+|---|---|---|---|---|
+| uji_S2_rate3_run1b | `____` | `____` | 0 | Valid |
+| uji_S2_rate3_run2 | 3578 | 3578 | 0 | Valid |
+| uji_S2_rate3_run3 | 3580 | 3593 | 0 | Valid |
+| uji_S2_rate5_run1 | 4775 | 4775 | 0 | Valid |
+| uji_S2_rate5_run2 | 4742 | 4744 | 0 | Valid |
+| uji_S2_rate5_run3 | 4655 | 4655 | 0 | Valid |
+| uji_S2_rate10_run1 | 7667 | 7667 | 0 | Valid |
+| uji_S2_rate10_run2 | 7625 | 7627 | 0 | Valid |
+| uji_S2_rate10_run3 | 7664 | 7664 | 0 | Valid |
+| uji_err_E1_run1b | 109 | 114 | 0 | Valid |
+| uji_err_E2_run1 | `____` | `____` | 0 | Valid |
 
 Hasil (MQTT, aturan "ada koneksi baru"), dilaporkan sebagai TPR:
 
