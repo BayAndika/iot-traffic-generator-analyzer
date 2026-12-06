@@ -32,9 +32,9 @@ Nilai yang belum diketahui ditulis `____`. Jangan diisi dengan perkiraan. Setiap
 | WSL | versi 2, Ubuntu 22.04 | `wsl -l -v` |
 | Zeek | 9.0.0 | `zeek --version` |
 | Wireshark | 4.6.9 | Help, About |
-| Npcap | ____ | Wireshark, Help, About, Folders |
-| Python WSL (venv-proyek) | ____ (target 3.12) | `python3 --version` |
-| Python Windows (generator) | ____ | `python --version` |
+| Npcap | 1.90 | Wireshark, Help, About, Folders |
+| Python WSL (venv-proyek) | 3.10.12 | `python3 --version` |
+| Python Windows (generator) | 3.10.12 | `python --version` |
 | Git | 2.34.1 | `git --version` |
 | tshark | dipasang di WSL untuk menghitung retransmisi | `tshark --version` |
 | Interface laptop ke ether3 | Ethernet (Realtek GbE) | Wireshark, Capture, Options |
@@ -59,9 +59,6 @@ Pi, laptop, dan ESP berada di subnet berbeda. Trafik antar subnet dirutekan Mikr
 | 192.168.12.233 | E0:8C:FE:5C:95:48 | esp32-5C9548 | ESP#3, HTTP, `node_02_http` | bound, static | Lease static, POST ke port 80 dengan respons 200 |
 | 192.168.12.236 | E0:8C:FE:5C:75:00 | esp32-5C7500 | ESP#2, CoAP, `node_03_coap` | bound, static | Lease static, PUT ke UDP 5683 dengan respons 2.04 |
 | 192.168.11.253 | 08:97:98:7E:AF:CA | NITRO-5 | Laptop, generator anomali | - | `ipconfig /all` dan lease MikroTik |
-| 192.168.12.242 | ____ | ____ | Dugaan ESP#3 lama, tidak dipakai sekarang | ____ | Belum dikonfirmasi |
-| 192.168.12.251 | ____ | ____ | Dugaan laptop sesi lama | ____ | Belum dikonfirmasi |
-| 192.168.12.238 | ____ | ____ | Dugaan laptop sesi lama | ____ | Belum dikonfirmasi |
 | 192.168.11.254 dan 192.168.12.254 | B8:27:EB:CB:6A:9C dan B8:27:EB:9E:3F:C9 | ragoon-broker | Lease waiting dari interface Pi yang tidak aktif | waiting | Belum dihapus. Cek dulu sebelum dihapus |
 
 Catatan:
