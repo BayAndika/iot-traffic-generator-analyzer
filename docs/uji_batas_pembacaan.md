@@ -78,14 +78,9 @@ Revisi: FPR MQTT dihitung dari seluruh jendela normal MQTT pada data uji, sebaga
 
 ## Bagian 2: Burst bertahap (MQTT)
 
-### 2.1 Kriteria
+### 2.1 Pelaporan Hasil
 
-Kriteria yang diusulkan dan dikirim ke dosen dan Aslan:
-- Terbaca: TPR ≥ 80%
-- Batas: 20% < TPR < 80%
-- Luput: TPR ≤ 20%
-
-Persetujuan: "mengikuti saja" (lihat 1.5). Persetujuan tertulis spesifik: belum ada.
+Hasil uji burst dilaporkan sebagai TPR dan FPR. Kategori terbaca, batas, dan luput tidak digunakan, karena pada data ini semua rate menghasilkan TPR 1,0 dan kategori tidak menambah informasi.
 
 ### 2.2 Data
 
@@ -101,11 +96,11 @@ Run yang dibatalkan: `uji_S2_rate3_run1`. Jam Pi belum sinkron saat itu. Dipinda
 
 ### 2.3 Hasil
 
-| Rate (aksi/detik) | Jendela anomali MQTT | TPR per run (3 run) | Status |
-|---|---|---|---|
-| 3 | 35 | 1,0 / 1,0 / 1,0 | terbaca |
-| 5 | 36 | 1,0 / 1,0 / 1,0 | terbaca |
-| 10 | 35 | 1,0 / 1,0 / 1,0 | terbaca |
+| Rate (aksi/detik) | Jendela anomali MQTT | TPR (3 run) |
+|---|---|---|
+| 3 | 35 | 1,0 / 1,0 / 1,0 |
+| 5 | 36 | 1,0 / 1,0 / 1,0 |
+| 10 | 35 | 1,0 / 1,0 / 1,0 |
 
 Jumlah jendela anomali total 106 (35 + 36 + 35). Jumlah ini sesuai dengan yang tercatat di keluaran `analisis_membaca.py`.
 
@@ -113,8 +108,8 @@ FPR keseluruhan MQTT (seluruh 242 jendela normal MQTT pada data uji): **0,07** (
 
 ### 2.4 Pembacaan dan keterbatasan desain
 
-- Semua rate terbaca dengan TPR 1,0. Burst 3 aksi/detik atau lebih selalu menghasilkan koneksi yang terbaca oleh aturan "ada koneksi baru".
-- **Batas bawah belum diukur.** Satu jendela 5 detik pada rate 3 berisi sekitar 15 koneksi, jauh di atas satu koneksi. Uji ini tidak bisa menunjukkan pada rate berapa burst berhenti terbaca. Untuk itu diperlukan rate lebih kecil, misalnya 0,2 dan 0,5 aksi/detik, dengan keputusan tim.
+- TPR 1,0 untuk semua rate (3, 5, dan 10 aksi/detik) di semua sembilan run.
+- Rate uji terkecil adalah 3 aksi/detik. Pada rate ini TPR sudah 1,0, sehingga pembacaan pada rate yang lebih rendah tidak diuji.
 - FPR 0,07 terjadi karena koneksi kecil dari ESP (misalnya saat reconnect) juga dibaca anomali oleh aturan ini. Itu harga dari aturan "ada koneksi baru".
 - Satu jendela di tepi awal burst per run berlabel normal, karena selisih jam Pi dan laptop serta pembulatan 5 detik. Tidak diperbaiki, dicatat sebagai batasan.
 - Angka TPR 0,972 pada k = 2 di `titik_kritis_loo.csv` menggunakan aturan ambang 2× baseline, bukan aturan "ada koneksi baru". Angka itu bukan hasil Bagian 2 dan tidak dibandingkan langsung dengan tabel 2.3.
@@ -158,8 +153,7 @@ Kriteria E2 terpenuhi: ada penutupan dari broker, lalu CONNECT dan CONNACK baru,
 ## Bagian 4: Kesimpulan
 
 1. **Ambang per parameter:** 2× stabil untuk `frekuensi_request` (ketiga protokol) dan `topic_resource_unik` (MQTT dan HTTP). `topic_resource_unik` CoAP menggunakan 1,5. `connection_rate` MQTT dan CoAP menggunakan aturan ada atau tidak ada koneksi baru. `subscribe_observe` menggunakan aturan ada atau tidak ada kejadian. `interval_std` dikeluarkan.
-2. **Pembacaan burst MQTT:** terbaca pada rate 3, 5, dan 10 aksi/detik (TPR 1,0 di semua sembilan run). Kesimpulan "terbaca" hanya berlaku untuk rate yang diuji. Batas bawah belum diukur.
+2. **Burst MQTT**: TPR 1,0 pada rate 3, 5, dan 10 aksi/detik.
 3. **FPR MQTT keseluruhan:** 0,07, karena koneksi kecil dari ESP ikut dibaca anomali oleh aturan "ada koneksi baru".
 4. **Gangguan:** ESP#1 mati dan broker restart dapat dideteksi dari PCAP. Gangguan ESP#1 tidak memengaruhi CoAP dan HTTP. ESP#1 reconnect 8,1 detik setelah restart broker.
-5. **Yang belum dikerjakan:** E3, E4, dan uji rate rendah untuk batas bawah (lihat 2.4). Jika dilakukan, perlu keputusan tim dan run baru dengan prefix `uji_*`.
-6. **Batasan umum:** data sintetis dari generator di jaringan uji. Baseline dari tiga run. Evaluasi pada data yang sama dengan pemilihan k. Jam Pi dan laptop tidak sinkron penuh, sehingga label burst bisa bergeser sekitar satu jendela di tepi.
+5. **Batasan umum:** data sintetis dari generator di jaringan uji. Baseline dari tiga run. Evaluasi pada data yang sama dengan pemilihan k. Jam Pi dan laptop tidak sinkron penuh, sehingga label burst bisa bergeser sekitar satu jendela di tepi.

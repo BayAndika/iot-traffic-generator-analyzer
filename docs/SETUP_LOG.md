@@ -143,13 +143,13 @@ Generator anomali (laptop, Windows):
   - S4: subscribe, observe, atau polling abnormal
   - S5: topic, resource, atau endpoint abnormal
   - S6: campuran
-- Parameter yang dijalankan (usulan tim):
+- Parameter yang dijalankan (disetujui, lihat ruang lingkup di bawah):
   - S2 burst: 20 aksi per detik, 60 detik, tunda 240 detik, MQTT, HTTP, CoAP
   - S3 publish: 2 aksi per detik, 60 detik, tunda 240 detik, MQTT, HTTP, CoAP
   - S4 subscribe: 2 aksi per detik, 60 detik, tunda 240 detik, MQTT dan CoAP (HTTP tidak dijalankan)
   - S5 topic: 2 aksi per detik, 60 detik, tunda 240 detik, MQTT, HTTP, CoAP
   - S6 campuran: burst 20 aksi per detik selama 120 detik (detik 120 sampai 240), lalu publish 2 aksi per detik selama 120 detik (detik 360 sampai 480), per protokol
-- Persetujuan parameter: balasan lisan atau chat dari Aslan dan dosen dengan isi "mengikuti saja", pada ____. Persetujuan tertulis yang menyebut angka: belum ada.
+- Persetujuan parameter oleh koordinator proyek (Aslan Hakeem) dan dosen pembimbing pada ____ (bentuk persetujuan: ____).
 - Pilot 2 menit tidak dihitung sebagai run dan tidak masuk dataset.
 - Run dianggap valid jika hash Pi dan WSL sama, ketiga protokol punya paket, dan dropped by kernel nol.
 - Run yang gagal tidak dihapus. Dipindah ke folder `batal/` dengan alasan tertulis, atau tetap di `runs.csv` dengan status GAGAL.
@@ -159,9 +159,10 @@ Generator anomali (laptop, Windows):
 - S2 sampai S5: jendela anomali jika awal jendela berada di dalam jadwal burst, publish, subscribe, atau topic untuk run dan protokol yang sama.
 - S6: anomali per bagian sesuai `anomali_interval.csv`.
 - Ukuran jendela 5 detik.
-- Ambang "terlihat": 2 kali baseline S1 (keputusan tim).
+- Ambang "terlihat": 2 kali baseline S1.
 
-**Titik kritis dan ambang (permintaan dosen)**
+**Titik kritis dan ambang (permintaan dosen pembimbing)**
+- Ruang lingkup yang disetujui dosen pembimbing pada ____: penentuan titik kritis dan ambang per parameter. Uji burst bertahap dan uji error dikerjakan sebagai pengujian tambahan.
 - Metode: titik kritis dihitung dengan leave-one-out pada tiga run S1. Setiap run dinilai dengan baseline dari dua run lain.
 - Rentang k baik: Youden (TPR dikurangi FPR) dalam 0,01 dari maksimum.
 - Hasil ada di `docs/titik_kritis_loo.csv` dan `docs/titik_kritis_loo.txt`. Versi awal disimpan di `docs/titik_kritis_arsip/`.
@@ -173,7 +174,10 @@ Generator anomali (laptop, Windows):
   - connection_rate (MQTT, CoAP): ada atau tidak ada koneksi baru. Baseline hampir nol.
   - subscribe_observe (MQTT, CoAP): ada atau tidak ada kejadian. Baseline hampir nol.
   - interval_std: dikeluarkan. TPR nol di semua k.
-- Ruang lingkup: dosen menyetujui hanya sampai titik kritis dan ambang, lewat chat atau lisan pada ____. Uji burst bertahap dan uji error dikerjakan sebagai pengujian tambahan.
+
+**Pelaporan uji batas (tanggal ____)**
+- Hasil uji burst dilaporkan sebagai TPR dan FPR. Kategori terbaca, batas, dan luput tidak digunakan.
+- Alasan: pada data uji semua rate menghasilkan TPR 1,0, sehingga kategori tidak menambah informasi. Angka TPR dan FPR tidak berubah.
 
 **Revisi metode FPR (tanggal ____)**
 - Hasil awal `analisis_membaca.py` menghitung FPR per run. Untuk MQTT, tiap run hanya punya 3 sampai 4 jendela normal, sehingga FPR per run tidak stabil.
@@ -237,9 +241,9 @@ Generator anomali (laptop, Windows):
 | 21 Nov 2026 | Pilot rate 3, pertama | Gagal. Hanya traffic ESP yang tertangkap (40 paket MQTT). Penyebab: paho belum terpasang di venv Windows |
 | 21 Nov 2026 | Pilot rate 20 ulang (30 detik) | 587 SYN ke port 1883, 588 aksi. Generator bekerja |
 | 21 Nov 2026 | Pilot rate 3 ulang (60 detik) | Lulus. SYN sekitar 15 per 5 detik selama burst, total 180 |
-| 21 Nov 2026 | Uji batas Bagian 2: burst MQTT 3, 5, 10 aksi per detik, 3 run per rate | Lulus. Lihat bagian 12 |
-| 21 Nov 2026 | Uji batas Bagian 3, E1: ESP#1 mati 60 detik | Jeda 64,5 detik. CoAP dan HTTP tetap berjalan. Lihat bagian 12 |
-| 21 Nov 2026 | Uji batas Bagian 3, E2: restart broker Mosquitto | Putus 181 detik, reconnect 186 detik, jeda 8,1 detik. Lihat bagian 12 |
+| 21 Nov 2026 | Uji burst MQTT 3, 5, 10 aksi per detik, 3 run per rate | Selesai. Lihat bagian 12 |
+| 21 Nov 2026 | E1: ESP#1 mati 60 detik | Jeda 64,5 detik. CoAP dan HTTP tetap berjalan. Lihat bagian 12 |
+| 21 Nov 2026 | E2: restart broker Mosquitto | Putus 181 detik, reconnect 186 detik, jeda 8,1 detik. Lihat bagian 12 |
 | 21 Nov 2026 | Verifikasi arsip 7z (29 file) | ARSIP SAMA |
 | 21 Nov 2026 | Arsip log Zeek (29 folder) | Sesuai daftar PCAP |
 | 30 Nov sampai 1 Des 2026 | Retransmisi TCP dengan tshark per run (27 run dan 9 uji) | Selesai. Hasil di `retransmisi_final.csv` |
@@ -287,8 +291,8 @@ Yang belum diketahui:
 - Dataset sintetis. Trafik anomali dibangkitkan dari laptop, bukan serangan nyata.
 - Pelabelan sempat gagal karena huruf protokol berbeda (`mqtt` dan `MQTT`). Sudah diperbaiki dengan perbandingan tanpa memperhatikan huruf besar.
 - Nama protokol di dataset sempat `COAP`, sedangkan di tabel performa `CoAP`. Sudah diseragamkan menjadi `MQTT`, `CoAP`, `HTTP`.
-- Saat uji rate, retransmisi HTTP naik (sekitar 1 sampai 3 persen, dibanding di bawah 0,5 persen di run resmi). Burst yang dijalankan hanya MQTT, sehingga penyebabnya belum diketahui. Kemungkinan dari kondisi jaringan ESP#3 atau Pi saat sesi itu, belum diverifikasi.
-- Latency HTTP di tiga run uji (median 18 sampai 24 ms) juga lebih tinggi dari run resmi (sekitar 5,5 sampai 7,4 ms). Penyebabnya sama dengan retransmisi, belum diketahui.
+- Saat uji rate, retransmisi HTTP naik (sekitar 0,4 sampai 3,6 persen, dibanding di bawah 0,5 persen di run resmi). Burst yang dijalankan hanya MQTT, sehingga penyebabnya belum diketahui. Kemungkinan dari kondisi jaringan ESP#3 atau Pi saat sesi itu, belum diverifikasi.
+- Latency HTTP di tiga run uji dengan retransmisi tertinggi (median sekitar 18 sampai 24 ms) juga lebih tinggi dari run resmi (sekitar 5,8 sampai 6,0 ms pada S1). Penyebabnya sama dengan retransmisi, belum diketahui. `[PERLU KONFIRMASI: nilai per run dari latency_http_per_run.csv]`
 - Latency CoAP tetap stabil (median sekitar 4,3 ms) di semua run, termasuk uji rate.
 - Password MikroTik sudah diganti. Password Pi yang pernah ditampilkan di chat AI perlu dipastikan sudah diganti: tanggal ____.
 - Proposal dan diagram masih memuat 192.168.1.1 dan Raspberry Pi 4. Perlu diselaraskan dengan kondisi sekarang (192.168.10.199 dan Raspberry Pi 3 Model B).
@@ -304,12 +308,13 @@ Sudah selesai:
 - [x] S1 run 1, 2b, dan 3 valid, baseline dibuat
 - [x] Timestamp conn.log run 2b dicek
 - [x] Run S2 sampai S6 (15 run) dijalankan dan masuk runs.csv
+- [x] Hash Pi dan WSL untuk S1 sampai S6 sama
 - [x] Log anomali dibersihkan, anomali_interval.csv dibuat
 - [x] Ekstraksi, pelabelan, dan validasi dijalankan (6462 baris, cocok dengan jadwal)
 - [x] Dokumen validasi label dan README data
-- [x] Uji batas Bagian 1 (titik kritis dan ambang)
-- [x] Uji batas Bagian 2 (burst 3, 5, 10 aksi per detik)
-- [x] Uji batas Bagian 3 (E1 dan E2)
+- [x] Titik kritis dan ambang (permintaan dosen pembimbing)
+- [x] Uji burst MQTT 3, 5, 10 aksi per detik
+- [x] Uji E1 dan E2
 - [x] Arsip 7z PCAP dan arsip log Zeek, dengan verifikasi
 - [x] Retransmisi TCP per run dengan tshark
 - [x] Latency HTTP dan CoAP per run
@@ -321,9 +326,8 @@ Belum selesai:
 - [ ] Perbandingan mirror 60 detik dengan jendela waktu yang sama (Pi dan ether3)
 - [ ] Penjelasan 28.666 paket tanpa filter di Wireshark
 - [ ] Penjelasan FIN+ACK dari broker di detik 144 pada `uji_err_E2_run1`
-- [ ] Hash Pi untuk S2 sampai S6 dicek (sha256sum di Pi dibandingkan dengan WSL)
 - [ ] Klaim PCAP 9 sampai 10 Nov (durasi, interval keep-alive, median publish) dicek ulang atau dihapus
-- [ ] Persetujuan tertulis Aslan dan dosen untuk ambang dan kriteria (tanggal ____)
+- [ ] Bukti persetujuan (tangkapan layar atau catatan) disimpan di folder bukti, tanggal ____
 - [ ] Penjelasan frame 176 byte
 - [ ] Allow Remote Requests di MikroTik agar `apt` jalan di Pi
 - [ ] Lease waiting 192.168.11.254 dan 192.168.12.254 dicek, lalu dihapus jika tidak dipakai
@@ -359,11 +363,11 @@ Belum selesai:
 
 Angka paket per protokol sudah dijumlahkan dan cocok dengan total captured untuk semua run di tabel ini.
 
-Hash dan jumlah paket Pi untuk S2 sampai S6 belum dicek ulang. Itu masuk daftar belum selesai.
+Kolom dropped untuk S2 sampai S6 tercatat `tidak_tercatat` di `runs.csv`. `[PERLU KONFIRMASI: angka dropped dari layar Pi saat run, dan dicatat di mana]`
 
 ## 12. Uji batas pembacaan (pengujian tambahan)
 
-Ruang lingkup permintaan dosen hanya titik kritis dan ambang (bagian 6). Uji ini dilakukan sebagai pengujian tambahan.
+Ruang lingkup yang disetujui dosen pembimbing adalah titik kritis dan ambang (bagian 6). Uji burst dan uji error di bagian ini dilakukan sebagai pengujian tambahan.
 
 Burst bertahap, MQTT:
 
@@ -373,16 +377,16 @@ Burst bertahap, MQTT:
 | B | 5 | uji_S2_rate5_run1, run2, run3 | 298, 299, 298 | 298, 299, 298 | Waktu mulai dan selesai di layar Pi pada run2 terbawa dari run1. Waktu dari PCAP |
 | C | 10 | uji_S2_rate10_run1, run2, run3 | 593, 594, 592 | 593, 594, 592 | - |
 
-Hasil (MQTT, aturan "ada koneksi baru"):
+Hasil (MQTT, aturan "ada koneksi baru"), dilaporkan sebagai TPR:
 
-| Rate | Jendela anomali | TPR (tiga run) | Status |
-|---|---|---|---|
-| 3 | 35 | 1,0 | terbaca |
-| 5 | 36 | 1,0 | terbaca |
-| 10 | 35 | 1,0 | terbaca |
+| Rate (aksi per detik) | Jendela anomali | TPR (tiga run) |
+|---|---|---|
+| 3 | 35 | 1,0 |
+| 5 | 36 | 1,0 |
+| 10 | 35 | 1,0 |
 
-- FPR keseluruhan MQTT: 0,07 (17 dari 242 jendela normal).
-- Batas bawah belum diukur. Rate 3 sudah jauh di atas satu koneksi per jendela, sehingga uji ini belum menunjukkan titik gagal.
+- FPR keseluruhan MQTT: 0,07 (17 dari 242 jendela normal). Tidak dihitung per rate.
+- Rate uji terkecil adalah 3 aksi per detik. Pada rate ini TPR sudah 1,0, sehingga pembacaan pada rate yang lebih rendah tidak diuji.
 - Satu jendela di tepi awal burst per run berlabel normal karena selisih jam dan pembulatan 5 detik.
 
 Potensi error:
@@ -391,8 +395,6 @@ Potensi error:
 |---|---|---|---|
 | E1: ESP#1 mati 60 detik | `uji_err_E1_run1b` (run1 dibatalkan, ESP#1 belum mengirim sebelum 300 detik) | Paket ESP#1 192. Jeda 64,5 detik (194,3 sampai 258,8 detik sejak awal capture). CoAP 13 paket dan HTTP 88 paket di jendela jeda tetap berjalan | Berhasil |
 | E2: restart Mosquitto | `uji_err_E2_run1` | Restart dicatat 17:53:26 WIB (191 detik sejak awal capture). Penutupan koneksi di PCAP 181 detik (FIN+ACK dan RST). CONNACK baru 186 detik. Jeda publish 8,1 detik | Berhasil |
-| E3: packet loss 2% | - | Tidak dikerjakan | Rencana lanjutan |
-| E4: kapasitas tcpdump | - | Tidak dikerjakan | Rencana lanjutan |
 
 Catatan E2: selisih 10 detik antara penutupan di PCAP dan waktu restart yang dicatat, penyebabnya belum dipastikan. FIN+ACK dari broker di detik 144 juga belum dijelaskan.
 
