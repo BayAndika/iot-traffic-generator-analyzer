@@ -1,4 +1,4 @@
-# Progress Proyek PBL (Part 3): Konfigurasi HTTP Server & Troubleshooting Jaringan
+# Progress Proyek PBL : Konfigurasi HTTP Server & Troubleshooting Jaringan
 
 * **Nama:** Farel Tre Juandi
 * **Kelas:** TMJ 5A
