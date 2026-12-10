@@ -5,7 +5,7 @@
 * **Mata Kuliah:** Dokumentasi Jaringan
 * **PIC PBL:** IoT Device Development, Protocol & Broker Configurator, Traffic Simulation & Testing
 * **Judul PBL:** PENGEMBANGAN IOT TRAFFIC GENERATOR MULTI-PROTOKOL MQTT, HTTP, COAP UNTUK PENGUJIAN SISTEM DETEKSI ANOMALI
-* **Repository:** [fareltre/IoT-Traffic-Anomaly-](https://github.com/fareltre/IoT-Traffic-Anomaly-)
+
 
 ---
 
